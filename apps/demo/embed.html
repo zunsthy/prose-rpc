@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>prose-rpc embedded</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <style>
+      body {
+        background: #fff;
+      }
+      header {
+        display: none;
+      }
+      main {
+        display: block;
+        padding: 8px;
+        height: 100vh;
+      }
+      #editor {
+        border: 1px solid #d0d7de;
+        padding: 8px;
+        min-height: 120px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="editor"></div>
+    </main>
+    <script type="module" src="/src/embed.ts"></script>
+  </body>
+</html>

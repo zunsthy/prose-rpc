@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.settings.json",
+  "compilerOptions": {
+    "outDir": "./dist-types",
+    "rootDir": "./src",
+    "tsBuildInfoFile": "./dist-types/.tsbuildinfo",
+    "noEmit": false,
+    "emitDeclarationOnly": true
+  },
+  "include": ["src/**/*"],
+  "references": [
+    { "path": "../../packages/core" },
+    { "path": "../../packages/protocol" },
+    { "path": "../../packages/global" },
+    { "path": "../../packages/adapter-tools" },
+    { "path": "../../packages/adapter-postmessage" },
+    { "path": "../../packages/adapter-mcp" }
+  ]
+}

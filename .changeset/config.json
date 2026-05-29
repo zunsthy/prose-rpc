@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.0.0/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [],
+  "linked": [
+    [
+      "@prose-rpc/protocol",
+      "@prose-rpc/core",
+      "@prose-rpc/global",
+      "@prose-rpc/adapter-tools",
+      "@prose-rpc/adapter-postmessage"
+    ]
+  ],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": ["@prose-rpc/demo"]
+}

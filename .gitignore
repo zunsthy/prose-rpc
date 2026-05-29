@@ -1,0 +1,19 @@
+node_modules
+package-lock.json
+
+dist
+dist-types
+*.tsbuildinfo
+.DS_Store
+.sw[pa]
+.vscode
+
+# Playwright
+test-results
+playwright-report
+blob-report
+playwright/.cache
+
+# Logs
+*.log
+npm-debug.log*

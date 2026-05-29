@@ -1,0 +1,46 @@
+{
+  "name": "prose-rpc",
+  "private": true,
+  "version": "0.0.0",
+  "description": "AI-controllable editor infrastructure for ProseMirror",
+  "license": "MPL-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "npm run build && concurrently -n packages,demo -c blue,magenta --kill-others-on-fail \"npm:dev:packages\" \"npm:dev:demo\"",
+    "dev:packages": "tsc -b --watch --preserveWatchOutput",
+    "dev:demo": "npm run -w apps/demo dev",
+    "clean": "tsc -b --clean && rimraf \"packages/*/dist\" \"apps/*/dist\"",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:e2e": "npm run -w apps/demo test:e2e",
+    "test:e2e:mcp-remote": "npm run -w apps/demo test:e2e:mcp-remote",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "npm run build && changeset publish",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2",
+    "@eslint/js": "^9",
+    "@types/node": "^22",
+    "concurrently": "^9.2.1",
+    "eslint": "^9",
+    "globals": "^15",
+    "husky": "^9",
+    "lint-staged": "^15",
+    "prettier": "^3",
+    "rimraf": "^6",
+    "typescript": "^5",
+    "typescript-eslint": "^8"
+  }
+}

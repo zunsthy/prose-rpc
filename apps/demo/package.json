@@ -1,0 +1,35 @@
+{
+  "name": "@prose-rpc/demo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 5173 --strictPort",
+    "test:e2e": "playwright test",
+    "test:e2e:mcp-remote": "E2E_MCP_REMOTE=1 playwright test mcp-remote.spec.ts",
+    "test:e2e:install": "playwright install --with-deps chromium"
+  },
+  "dependencies": {
+    "@prose-rpc/core": "*",
+    "@prose-rpc/global": "*",
+    "@prose-rpc/adapter-tools": "*",
+    "@prose-rpc/adapter-postmessage": "*",
+    "@prose-rpc/adapter-mcp": "*",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "prosemirror-commands": "^1.6",
+    "prosemirror-example-setup": "^1.2",
+    "prosemirror-keymap": "^1.2",
+    "prosemirror-model": "^1.23",
+    "prosemirror-schema-basic": "^1.2",
+    "prosemirror-schema-list": "^1.4",
+    "prosemirror-state": "^1.4",
+    "prosemirror-transform": "^1.10",
+    "prosemirror-view": "^1.34"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1",
+    "vite": "^5"
+  }
+}

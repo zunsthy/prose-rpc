@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>prose-rpc Demo</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>prose-rpc demo</h1>
+      <span id="version"></span>
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab" data-tab="rpc" aria-selected="true">RPC</button>
+        <button type="button" class="tab" data-tab="tools" aria-selected="false">Tools</button>
+        <button type="button" class="tab" data-tab="postmessage" aria-selected="false">
+          PostMessage
+        </button>
+        <button type="button" class="tab" data-tab="mcp" aria-selected="false">MCP</button>
+      </nav>
+    </header>
+    <main>
+      <section class="editor-pane">
+        <h2>Editor</h2>
+        <div id="editor"></div>
+      </section>
+
+      <section class="panel" id="panel-rpc" data-tab-panel="rpc">
+        <h2>Debug Panel</h2>
+        <label>
+          Preset:
+          <select id="preset"></select>
+        </label>
+        <textarea
+          id="request"
+          rows="14"
+          spellcheck="false"
+          aria-label="Request JSON"
+        ></textarea>
+        <div class="actions">
+          <button id="send" type="button">Send</button>
+          <button id="format" type="button">Format JSON</button>
+        </div>
+        <h3>Response</h3>
+        <pre id="response" data-status="idle"></pre>
+      </section>
+
+      <section class="panel hidden" id="panel-tools" data-tab-panel="tools">
+        <h2>LLM Tools</h2>
+        <div class="actions">
+          <button id="show-openai" type="button">Show OpenAI descriptors</button>
+          <button id="show-anthropic" type="button">Show Anthropic descriptors</button>
+          <button id="show-raw" type="button">Show raw</button>
+        </div>
+        <pre id="descriptors" data-status="idle"></pre>
+        <label>
+          Tool call preset:
+          <select id="tool-preset"></select>
+        </label>
+        <textarea
+          id="tool-call"
+          rows="10"
+          spellcheck="false"
+          aria-label="Tool call JSON"
+        ></textarea>
+        <div class="actions">
+          <button id="dispatch-tool" type="button">Dispatch</button>
+        </div>
+        <h3>Tool Result</h3>
+        <pre id="tool-result" data-status="idle"></pre>
+      </section>
+
+      <section class="panel hidden" id="panel-postmessage" data-tab-panel="postmessage">
+        <h2>PostMessage (iframe)</h2>
+        <iframe
+          id="embed-frame"
+          src="/embed.html"
+          title="Embedded prose-rpc editor"
+          style="width: 100%; height: 220px; border: 1px solid #d0d7de; border-radius: 4px"
+        ></iframe>
+        <div class="actions">
+          <button id="pm-insert" type="button">Send insert_content</button>
+          <button id="pm-get" type="button">Send get_content</button>
+          <button id="pm-bad-origin" type="button">Send with bad origin</button>
+        </div>
+        <h3>Response</h3>
+        <pre id="pm-response" data-status="idle"></pre>
+      </section>
+
+      <section class="panel hidden" id="panel-mcp" data-tab-panel="mcp">
+        <h2>MCP</h2>
+        <div class="actions" id="mcp-mode-bar">
+          <label class="mcp-mode">
+            <input type="radio" name="mcp-mode" value="memory" checked />
+            In-Memory
+          </label>
+          <label class="mcp-mode">
+            <input type="radio" name="mcp-mode" value="remote" />
+            Remote (HTTP)
+          </label>
+        </div>
+        <div class="actions hidden" id="mcp-remote-config">
+          <label class="mcp-cfg">
+            Host
+            <input type="text" id="mcp-host" value="127.0.0.1" />
+          </label>
+          <label class="mcp-cfg">
+            Port
+            <input type="number" id="mcp-port" value="4040" />
+          </label>
+          <label class="mcp-cfg">
+            Path
+            <input type="text" id="mcp-path" value="/mcp" />
+          </label>
+          <label class="mcp-cfg">
+            Bridge WS
+            <input type="text" id="mcp-bridge" value="ws://127.0.0.1:4041" />
+          </label>
+          <button id="mcp-connect" type="button">Connect</button>
+          <button id="mcp-disconnect" type="button">Disconnect</button>
+        </div>
+        <div class="actions">
+          <button id="mcp-refresh" type="button">Refresh tools</button>
+          <label class="mcp-cfg" style="flex-direction: row; align-items: center; gap: 4px">
+            <input type="checkbox" id="mcp-readonly" />
+            Read-only filter
+          </label>
+          <span id="mcp-status" class="mcp-status">In-Memory: not started</span>
+        </div>
+        <div class="mcp-grid">
+          <div class="mcp-col">
+            <h3>Tools</h3>
+            <ul id="mcp-tool-list" class="mcp-tools"></ul>
+          </div>
+          <div class="mcp-col">
+            <h3 id="mcp-call-title">Call</h3>
+            <textarea
+              id="mcp-args"
+              rows="10"
+              spellcheck="false"
+              aria-label="Tool arguments JSON"
+            ></textarea>
+            <div class="actions">
+              <button id="mcp-call" type="button">Call</button>
+            </div>
+          </div>
+          <div class="mcp-col">
+            <h3>Frames</h3>
+            <pre id="mcp-frames" data-status="idle"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

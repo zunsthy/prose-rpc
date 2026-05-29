@@ -1,0 +1,33 @@
+{
+  "name": "@prose-rpc/protocol",
+  "version": "0.1.0",
+  "description": "Transport-agnostic JSON-RPC style protocol for prose-rpc",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean"
+  },
+  "license": "MPL-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/prose-rpc.git",
+    "directory": "packages/protocol"
+  },
+  "sideEffects": false
+}

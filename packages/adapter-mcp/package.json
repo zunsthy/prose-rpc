@@ -1,0 +1,84 @@
+{
+  "name": "@prose-rpc/adapter-mcp",
+  "version": "0.2.0",
+  "description": "Model Context Protocol (MCP) server adapter for prose-rpc — stdio / Streamable HTTP / in-memory transports",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "prose-mcp": "./bin/prose-mcp.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./stdio": {
+      "types": "./dist/stdio.d.ts",
+      "import": "./dist/stdio.js"
+    },
+    "./http": {
+      "types": "./dist/http.d.ts",
+      "import": "./dist/http.js"
+    },
+    "./bridge": {
+      "types": "./dist/bridge/index.d.ts",
+      "import": "./dist/bridge/index.js"
+    },
+    "./bridge/client": {
+      "types": "./dist/bridge/ws-bridge-client.d.ts",
+      "import": "./dist/bridge/ws-bridge-client.js"
+    },
+    "./bridge/dispatcher": {
+      "types": "./dist/bridge/ws-bridge-dispatcher.d.ts",
+      "import": "./dist/bridge/ws-bridge-dispatcher.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "bin",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean"
+  },
+  "license": "MPL-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/prose-rpc.git",
+    "directory": "packages/adapter-mcp"
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@prose-rpc/protocol": "*",
+    "@prose-rpc/adapter-tools": "*",
+    "@modelcontextprotocol/sdk": "^1.29.0"
+  },
+  "peerDependencies": {
+    "@prose-rpc/core": "*",
+    "prosemirror-view": "^1",
+    "ws": "^8"
+  },
+  "peerDependenciesMeta": {
+    "@prose-rpc/core": {
+      "optional": true
+    },
+    "prosemirror-view": {
+      "optional": true
+    },
+    "ws": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@prose-rpc/core": "*",
+    "@types/ws": "^8",
+    "prosemirror-view": "^1",
+    "ws": "^8"
+  }
+}
